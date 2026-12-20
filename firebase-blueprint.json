@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated SMM panel member profile, wallet balance, and account status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "photoURL": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "balance": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "totalOrders": { "type": "integer" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "status": { "type": "string", "enum": ["Active", "Blocked"] },
+        "referralCode": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "referredBy": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "balance", "totalSpent", "totalOrders", "role", "status", "createdAt", "updatedAt"]
+    },
+    "CustomService": {
+      "title": "CustomService",
+      "description": "SMM boosting service added by user or admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "platform": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "ratePer1k": { "type": "number" },
+        "min": { "type": "integer" },
+        "max": { "type": "integer" },
+        "avgTime": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "speed": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "refill": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "dripFeed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "providerId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "platform", "category", "ratePer1k", "min", "max", "avgTime", "speed", "refill", "dripFeed", "status", "description", "createdBy", "createdAt", "updatedAt"]
+    },
+    "BoostOrder": {
+      "title": "BoostOrder",
+      "description": "SMM campaign boost order placed by a member.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "serviceName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "platform": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "link": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "quantity": { "type": "integer" },
+        "charge": { "type": "number" },
+        "startCount": { "type": "integer" },
+        "remains": { "type": "integer" },
+        "dripFeed": { "type": "boolean" },
+        "dripRuns": { "type": "integer" },
+        "dripInterval": { "type": "integer" },
+        "providerId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "refillRequested": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Pending", "Processing", "In Progress", "Completed", "Partial", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "serviceId", "serviceName", "platform", "link", "quantity", "charge", "startCount", "remains", "dripFeed", "dripRuns", "dripInterval", "status", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable financial ledger record for deposits, orders, and refunds.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["deposit", "order", "refund"] },
+        "amount": { "type": "number" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "referenceId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "amount", "description", "referenceId", "createdAt"]
+    },
+    "PaymentRequest": {
+      "title": "PaymentRequest",
+      "description": "Manual or gateway payment approval requests (eSewa, Khalti, IME Pay, Bank Transfer).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "method": { "type": "string", "enum": ["eSewa", "Khalti", "IME Pay", "Bank Transfer"] },
+        "amount": { "type": "number" },
+        "referenceCode": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "note": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "method", "amount", "referenceCode", "status", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support tickets and complaint threads with admin replies.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Order Issue", "Payment", "API", "Complaint", "General"] },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "status": { "type": "string", "enum": ["Open", "Answered", "Closed"] },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "subject", "category", "priority", "status", "messages", "createdAt", "updatedAt"]
+    },
+    "ApiProvider": {
+      "title": "ApiProvider",
+      "description": "External SMM API provider configuration managed by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "apiUrl": { "type": "string", "minLength": 8, "maxLength": 300 },
+        "apiKeyMasked": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "balance": { "type": "number" },
+        "currency": { "type": "string", "minLength": 2, "maxLength": 10 },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "syncedServices": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "apiUrl", "apiKeyMasked", "balance", "currency", "status", "syncedServices", "createdAt", "updatedAt"]
+    },
+    "CouponCode": {
+      "title": "CouponCode",
+      "description": "Discount coupon codes for order and deposit bonuses.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "discountPercent": { "type": "number" },
+        "maxUses": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "maxUses", "usedCount", "active", "createdAt", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Admin activity and login history log.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "adminEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "target": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "details": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "ipAddress": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "adminEmail", "action", "target", "details", "ipAddress", "createdAt"]
+    },
+    "LayeredCreative": {
+      "title": "LayeredCreative",
+      "description": "Saved editable-layer SVG campaign graphic created in the Creative Studio.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "prompt": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "platform": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "svgContent": { "type": "string", "minLength": 10, "maxLength": 500000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "prompt", "platform", "svgContent", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserAccount" }, "description": "Private user account and wallet summary." },
+    "/services/{serviceId}": { "schema": { "$ref": "#/entities/CustomService" }, "description": "Custom SMM services added by members or admins." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/BoostOrder" }, "description": "User-scoped SMM boosting orders." },
+    "/transactions/{txId}": { "schema": { "$ref": "#/entities/WalletTransaction" }, "description": "User-scoped wallet ledger transactions." },
+    "/payment_requests/{requestId}": { "schema": { "$ref": "#/entities/PaymentRequest" }, "description": "Deposit approval requests via eSewa, Khalti, IME Pay, or Bank Transfer." },
+    "/support_tickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Support tickets and admin responses." },
+    "/api_providers/{providerId}": { "schema": { "$ref": "#/entities/ApiProvider" }, "description": "Admin-only external SMM API providers." },
+    "/coupons/{couponId}": { "schema": { "$ref": "#/entities/CouponCode" }, "description": "Discount coupons." },
+    "/admin_logs/{logId}": { "schema": { "$ref": "#/entities/AdminAuditLog" }, "description": "Immutable admin activity and security logs." },
+    "/admin_secrets/{docId}": { "schema": "object", "description": "Admin-only security, IP allowlist, and notification credentials." },
+    "/settings/{settingId}": { "schema": "object", "description": "Public website settings, payment gateway public IDs, and advanced automation toggles." },
+    "/creatives/{creativeId}": { "schema": { "$ref": "#/entities/LayeredCreative" }, "description": "User-scoped editable layered SVG graphics." },
+    "/admins/{userId}": { "schema": "object", "description": "Admin role registry documents." }
+  }
+}

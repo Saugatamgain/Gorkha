@@ -1,0 +1,6 @@
+{
+  "name": "VerveScale SMM",
+  "description": "Full-suite social media boosting panel, admin user analytics hub, and AI layered campaign graphic studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
